@@ -191,9 +191,8 @@ const bladeToolbar = ref<IBladeToolbar[]>([
       try {
         const client = await getApiClient();
         await client.deleteChannels([item.value.id!]);
-        form.setBaseline();
         await callParent("reload");
-        await closeSelf();
+        await closeSelf({ force: true });
       } catch (e) {
         showError(errorText(e));
       }

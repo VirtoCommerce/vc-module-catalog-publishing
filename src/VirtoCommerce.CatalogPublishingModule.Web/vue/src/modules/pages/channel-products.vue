@@ -44,11 +44,9 @@
         always-visible
       >
         <template #body="{ data: row }">
-          <div class="dash-inline">
-            <VcStatus :variant="row.completeness == null ? 'info' : row.completeness >= 100 ? 'success' : row.completeness >= 50 ? 'warning' : 'danger'">
-              {{ row.completeness == null ? "…" : percent(row.completeness) }}
-            </VcStatus>
-          </div>
+          <VcStatus :variant="row.completeness == null ? 'info' : row.completeness >= 100 ? 'success' : row.completeness >= 50 ? 'warning' : 'danger'">
+            {{ row.completeness == null ? "…" : percent(row.completeness) }}
+          </VcStatus>
         </template>
       </VcColumn>
     </VcDataTable>

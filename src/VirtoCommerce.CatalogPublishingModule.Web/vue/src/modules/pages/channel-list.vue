@@ -53,9 +53,7 @@
         always-visible
       >
         <template #body="{ data: channel }">
-          <div class="dash-inline">
-            <VcStatus :variant="statusVariant(channel.completenessPercent)">{{ percent(channel.completenessPercent) }}</VcStatus>
-          </div>
+          <VcStatus :variant="statusVariant(channel.completenessPercent)">{{ percent(channel.completenessPercent) }}</VcStatus>
         </template>
       </VcColumn>
     </VcDataTable>
