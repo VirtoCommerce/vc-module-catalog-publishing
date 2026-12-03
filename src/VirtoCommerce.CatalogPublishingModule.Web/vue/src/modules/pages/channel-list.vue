@@ -142,16 +142,17 @@ async function evaluate(channel: CompletenessChannel) {
 }
 
 async function remove(channels: CompletenessChannel[]) {
-  if (!(await showConfirmation(t("CHANNELS.ALERTS.DELETE_CHANNELS", { count: channels.length })))) return;
-  await closeChildren();
-  try {
-    const client = await getApiClient();
-    await client.deleteChannels(channels.map((x) => x.id!));
-    selection.value = [];
-  } catch (e) {
-    showError(errorText(e));
-  }
-  await load();
+  await closeChildren(async () => {
+    if (!(await showConfirmation(t("CHANNELS.ALERTS.DELETE_CHANNELS", { count: channels.length })))) return;
+    try {
+      const client = await getApiClient();
+      await client.deleteChannels(channels.map((x) => x.id!));
+      selection.value = [];
+    } catch (e) {
+      showError(errorText(e));
+    }
+    await load();
+  });
 }
 
 const rowActions = (channel: CompletenessChannel): TableAction[] => [
