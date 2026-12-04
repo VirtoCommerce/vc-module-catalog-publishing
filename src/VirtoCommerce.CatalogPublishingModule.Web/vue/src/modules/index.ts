@@ -7,7 +7,7 @@ import CompletenessWidget from "./widgets/CompletenessWidget.vue";
 // AngularJS registered catalogPublishingWidgetController on the product blade ('itemDetail')
 registerExternalWidget({
   id: "ChannelsProductCompleteness",
-  title: "Completeness",
+  title: "CHANNELS.WIDGET.TITLE",
   component: markRaw(CompletenessWidget),
   targetBlades: ["CatalogProductDetails"],
 });
